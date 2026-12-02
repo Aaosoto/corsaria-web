@@ -38,7 +38,7 @@ const SITE = {
   about: {
     title: "Ingeniería, investigación y docencia al servicio de mejores decisiones.",
     paragraphs: [
-      "CORSARIA es una consultora de analítica y optimización de operaciones con base en Coquimbo, Chile. Su especialidad es la simulación multiparadigma: eventos discretos, modelos basados en agentes y dinámica de sistemas, desarrollados en AnyLogic, anyLogistix y Python para empresas de logística, minería, manufactura y agroindustria. Ha trabajado con clientes en Argentina, España y Perú en redes de distribución, patios de contenedores, transporte minero y líneas de producción. Cada modelo se valida con el personal de operación del cliente o con sus registros reales, para que represente cómo funciona realmente su sistema.",
+      "CORSARIA es una consultora de analítica y optimización de operaciones con base en Chile. Su especialidad es la simulación multiparadigma: eventos discretos, modelos basados en agentes y dinámica de sistemas, desarrollados en AnyLogic, anyLogistix y Python para empresas de logística, minería, manufactura y agroindustria. Ha trabajado con clientes en Argentina, España y Perú en redes de distribución, patios de contenedores, transporte minero y líneas de producción. Cada modelo se valida con el personal de operación del cliente o con sus registros reales, para que represente cómo funciona realmente su sistema.",
       "El trabajo combina industria, investigación y docencia. El equipo es liderado por Agustín Olivares Soto, Ingeniero Civil Industrial y candidato a Doctor en Sistemas de Ingeniería (UCN), docente universitario de Estadística, Ciencia de Datos y Simulación. Desde 2023 dicta las certificaciones oficiales de AnyLogic y anyLogistix junto con Genoa Brasil, y su investigación en sistemas de apoyo a la decisión se publica en revistas como Journal of Simulation, Applied Sciences y Chemical Engineering and Processing. Esa combinación permite entregar modelos útiles y, además, enseñar a los equipos del cliente a usarlos.",
     ],
     skills: [
@@ -266,7 +266,7 @@ const SITE = {
   contact: {
     email: "aaosoto01@gmail.com",
     phone: "+56 9 9642 8083",
-    location: "Coquimbo, Chile",
+    location: "Chile",
     linkedin: "https://www.linkedin.com/in/aaosoto",
     github: "https://github.com/Aaosoto",
     orcid: "https://orcid.org/0009-0002-6428-6805",
