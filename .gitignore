@@ -1,0 +1,6 @@
+# Archivos que NO se publican
+.DS_Store
+.claude/
+publicar/
+*.zip
+Global company that serves*

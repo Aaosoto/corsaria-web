@@ -1,0 +1,10 @@
+# Configuración de Netlify: sitio estático, sin paso de compilación.
+[build]
+  publish = "."
+
+# Redirige www y el dominio de Netlify al dominio principal
+[[redirects]]
+  from = "https://www.corsariaconsulting.com/*"
+  to = "https://corsariaconsulting.com/:splat"
+  status = 301
+  force = true
