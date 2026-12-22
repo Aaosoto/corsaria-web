@@ -24,21 +24,20 @@ const SITE = {
 
   /* ---------- Portada (frases que van rotando) ---------- */
   hero: {
-    eyebrow: "Simulación · Optimización · Investigación · Docencia",
+    eyebrow: "Simulación y optimización de operaciones",
     headlines: [
-      "Decisiones más inteligentes para un mayor impacto.",
-      "Prueba tus decisiones antes de implementarlas.",
+      "Prueba cambios en tu operación antes de invertir en ellos.",
       "Modelos de simulación validados con tu operación real.",
       "Un laboratorio digital para tu logística y tu producción.",
     ],
-    lead: "Modelos de simulación que permiten probar decisiones logísticas y productivas antes de implementarlas. Proyectos con empresas de logística, minería, manufactura y agroindustria en Chile, Argentina, España y Perú.",
+    lead: "CORSARIA construye modelos de simulación para tomar decisiones de logística y producción de alimentos con evidencia. Proyectos con empresas de Argentina, España y Perú.",
   },
 
   /* ---------- Acerca de ---------- */
   about: {
     title: "Ingeniería, investigación y docencia al servicio de mejores decisiones.",
     paragraphs: [
-      "CORSARIA es una consultora de analítica y optimización de operaciones con base en Chile. Su especialidad es la simulación multiparadigma: eventos discretos, modelos basados en agentes y dinámica de sistemas, desarrollados en AnyLogic, anyLogistix y Python para empresas de logística, minería, manufactura y agroindustria. Ha trabajado con clientes en Argentina, España y Perú en redes de distribución, patios de contenedores, transporte minero y líneas de producción. Cada modelo se valida con el personal de operación del cliente o con sus registros reales, para que represente cómo funciona realmente su sistema.",
+      "CORSARIA es una consultora de analítica y optimización de operaciones con base en Chile. Su especialidad es la simulación multiparadigma: eventos discretos, modelos basados en agentes y dinámica de sistemas, desarrollados en AnyLogic, anyLogistix y Python para empresas de logística, minería y producción de alimentos. Ha trabajado con clientes en Argentina, España y Perú en redes de distribución, patios de contenedores, transporte minero y líneas de producción. Cada modelo se valida con el personal de operación del cliente o con sus registros reales, para que represente cómo funciona realmente su sistema.",
       "El trabajo combina industria, investigación y docencia. El equipo es liderado por Agustín Olivares Soto, Ingeniero Civil Industrial y candidato a Doctor en Sistemas de Ingeniería (UCN), docente universitario de Estadística, Ciencia de Datos y Simulación. Desde 2023 dicta las certificaciones oficiales de AnyLogic y anyLogistix junto con Genoa Brasil, y su investigación en sistemas de apoyo a la decisión se publica en revistas como Journal of Simulation, Applied Sciences y Chemical Engineering and Processing. Esa combinación permite entregar modelos útiles y, además, enseñar a los equipos del cliente a usarlos.",
     ],
     skills: [
@@ -64,37 +63,26 @@ const SITE = {
     languages: "Español nativo · Inglés B2 · Portugués de trabajo",
   },
 
-  /* ---------- Servicios ----------
-     image: foto opcional (URL o ruta en /img).
-     icon: "pilot" | "lab" | "network" | "port" | "factory" | "optimize" | "training" | "truck" | "data" */
+  /* ---------- Servicios: la escalera de tres productos ----------
+     receives: qué recibe el cliente. payment: forma de cobro.
+     image: foto opcional. icon: "study" | "pilot" | "lab" | "network" | "port" | "factory" | "truck" */
   services: [
-    { icon: "pilot", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=75", title: "Proyecto piloto de simulación", text: "Un modelo enfocado en una decisión concreta, validado con el equipo de operación, para evaluar si la simulación resuelve el problema.", items: ["Levantamiento del proceso con el responsable operativo", "Modelo funcional en AnyLogic con escenarios comparables", "Validación por juicio experto o con registros reales del cliente"] },
-    { icon: "lab", image: "https://images.unsplash.com/photo-1708807472445-d33589e6b090?auto=format&fit=crop&w=700&q=75", title: "Acompañamiento y laboratorio digital", text: "Desarrollo conjunto del modelo con un ingeniero del cliente, en reuniones semanales, para que la empresa tenga un laboratorio digital de su proceso y aprenda a usarlo.", items: ["Avance semanal del modelo y revisión con el equipo interno", "Réplica del proceso para probar cambios sin detener la operación", "Pago por hitos o por avance mensual"] },
-    { icon: "network", image: "https://images.unsplash.com/photo-1782948603191-065fb15e2e8e?auto=format&fit=crop&w=700&q=75", title: "Redes de distribución y logística", text: "Modelos de despacho, consolidación y ruteo para evaluar políticas de distribución y uso de flota.", items: ["Carga de pedidos históricos reales desde Excel o bases de datos", "Mapas GIS con clientes, centros de distribución y camiones", "Comparación entre flota propia y transporte de terceros"] },
-    { icon: "port", image: "https://images.unsplash.com/photo-1673896493356-6684ede37a7d?auto=format&fit=crop&w=700&q=75", title: "Diseño y operación de patios de contenedores", text: "Simulación para elegir la mejor configuración de un patio antes de construirlo y para planificar su operación.", items: ["Grúas RTG, bahías, niveles de apilado y reordenamientos", "Throughput, contenedores bloqueantes y cuellos de botella", "Recomendaciones de asignación, apilado y secuencia de despacho"] },
-    { icon: "factory", image: "https://images.unsplash.com/photo-1777383975764-bec6f5cabf00?auto=format&fit=crop&w=700&q=75", title: "Simulación de líneas de producción", text: "Detección de cuellos de botella y dimensionamiento de capacidades en procesos productivos.", items: ["Modelo de eventos discretos del flujo productivo", "Evaluación de reglas de operación por etapa", "Escenarios para aumentar el throughput de la línea"] },
-    { icon: "optimize", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=75", title: "Optimización y planificación de recursos", text: "Modelos matemáticos y simulación-optimización para decisiones de capacidad, dotación y recursos.", items: ["Modelos MILP de despacho, consolidación y ruteo", "Dotación y polivalencia de personal bajo incertidumbre", "Fronteras costo-servicio y análisis multicriterio"] },
-    { icon: "truck", image: "https://images.unsplash.com/photo-1786209273552-3b57dec47c94?auto=format&fit=crop&w=700&q=75", title: "Transporte minero y logística de graneles", text: "Modelos de corredores de mina a puerto para dimensionar flota, campañas y contratos de almacenamiento.", items: ["Modelo híbrido validado con registros de romana", "Contratos con días libres y riesgo de sobrestadía", "Regla rápida: cuándo se necesita simulación y cuándo basta una planilla"] },
-    { icon: "training", image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=75", title: "Cursos, certificaciones y master classes", text: "Formación práctica en AnyLogic y anyLogistix para docentes, profesionales y empresas.", items: ["Certificaciones oficiales de AnyLogic y anyLogistix con Genoa Brasil (desde 2023)", "Workshop de anyLogistix de 12 horas para docentes (UADE, Argentina)", "Master classes de anyLogistix y AnyLogic (UCA, Argentina)"] },
+    { icon: "study", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=75", title: "Diagnóstico", text: "Para saber si conviene simular antes de invertir en un modelo.", receives: ["Problema definido", "Datos revisados", "Recomendación de si conviene simular o basta un análisis más simple"], payment: "Precio fijo y acotado" },
+    { icon: "pilot", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=700&q=75", title: "Piloto", text: "Un modelo validado para una sola decisión.", receives: ["Levantamiento del proceso con el responsable operativo", "Modelo funcional con escenarios comparables", "Validación por juicio experto o con registros reales"], payment: "Por hitos, con anticipo" },
+    { icon: "lab", image: "https://images.unsplash.com/photo-1708807472445-d33589e6b090?auto=format&fit=crop&w=700&q=75", title: "Acompañamiento", text: "Un laboratorio digital del proceso y un equipo que sabe usarlo.", receives: ["Réplica del proceso para probar cambios sin detener la operación", "Avance semanal junto a un ingeniero de la empresa", "Capacitación del equipo interno"], payment: "Mensual" },
   ],
 
-  /* ---------- Proyectos ----------
-     category: se usa para los filtros. image: ruta a una foto (opcional). */
+  /* Ejemplos de uso (aparecen bajo los tres productos) */
+  useCases: [
+    { icon: "network", title: "Redes de distribución", text: "Despacho, consolidación y ruteo; flota propia frente a transporte de terceros." },
+    { icon: "factory", title: "Producción de alimentos", text: "Cuellos de botella, capacidad de cada etapa y dotación de personal." },
+    { icon: "port", title: "Patios de contenedores", text: "Configuración del patio, uso de grúas, apilado y secuencia de despacho." },
+    { icon: "truck", title: "Transporte de mina a puerto", text: "Flota, campañas y contratos de almacenamiento con días libres." },
+  ],
+
+  /* ---------- Proyectos con empresas ----------
+     image: ruta a una foto (opcional). */
   projects: [
-    {
-      title: "Corredor minero de transporte por carretera de mina a puerto",
-      category: "Minería y logística",
-      summary: "Simulación híbrida para evaluar contratos de almacenamiento con días libres cuando el despacho diario de camiones es variable.",
-      image: "https://images.unsplash.com/photo-1517089152318-42ec560349c0?auto=format&fit=crop&w=900&q=75",
-      client: "Empresa minera polimetálica en los Andes peruanos", location: "Andes peruanos – puerto del Callao, Perú", year: "2026", role: "Consultor y modelador principal",
-      description: "Se construyó un modelo híbrido de eventos discretos y agentes del transporte de concentrado de zinc por camión, desde la mina hasta un almacén portuario. El modelo se validó con los registros de romana de la mina y con pruebas de equivalencia para pocas campañas. Se compararon tres formas de representar el despacho: el plan, el plan calibrado a la media y el despacho observado. También se desarrolló una regla de cribado que se calcula a partir de los registros diarios.",
-      results: [
-        "Con 40 días libres, el plan calibrado a la media no predice sobrestadía, pero el 18% de las campañas simuladas sí supera ese plazo.",
-        "Agregar camiones o extender el horario del almacén no acorta las campañas.",
-        "La regla de cribado reproduce la exposición simulada y detecta todos los casos que necesitan simulación.",
-        "El modelo está en etapa de prueba en la empresa; todavía no se usa en la operación.",
-      ],
-    },
     {
       title: "Diseño de un patio de contenedores con grúas RTG",
       category: "Puertos",
@@ -110,6 +98,18 @@ const SITE = {
       ],
     },
     {
+      title: "Laboratorio digital de una línea de cocción y fritura de maíz",
+      category: "Producción de alimentos",
+      summary: "Réplica del proceso de cocción y fritura para usarla como laboratorio digital.",
+      image: "https://images.unsplash.com/photo-1556216555-becc1cbd8b23?auto=format&fit=crop&w=900&q=75",
+      client: "Fabricante de alimentos", location: "España", year: "2026", role: "Consultor, modelador y mentor del ingeniero de producción",
+      description: "Se replicó el proceso productivo en un modelo de eventos discretos para que la empresa pudiera probar cambios sin intervenir la línea real. El modelo se desarrolló en formato de acompañamiento semanal con un ingeniero del departamento de producción, que aprendió a simular mientras se construía el modelo.",
+      results: [
+        "Laboratorio digital que permite evaluar escenarios solo cambiando parámetros.",
+        "El cliente pidió continuar con un segundo proceso.",
+      ],
+    },
+    {
       title: "Red de distribución de neumáticos: simulación y optimización",
       category: "Logística",
       summary: "Modelo híbrido para evaluar un nuevo esquema de consolidación y despacho de neumáticos.",
@@ -122,17 +122,23 @@ const SITE = {
       ],
     },
     {
-      title: "Laboratorio digital de una línea de cocción y fritura de maíz",
-      category: "Manufactura",
-      summary: "Réplica del proceso de cocción y fritura para usarla como laboratorio digital.",
-      image: "https://images.unsplash.com/photo-1556216555-becc1cbd8b23?auto=format&fit=crop&w=900&q=75",
-      client: "Fabricante de alimentos", location: "España", year: "2026", role: "Consultor, modelador y mentor del ingeniero de producción",
-      description: "Se replicó el proceso productivo en un modelo de eventos discretos para que la empresa pudiera probar cambios sin intervenir la línea real. El modelo se desarrolló en formato de acompañamiento semanal con un ingeniero del departamento de producción, que aprendió a simular mientras se construía el modelo.",
+      title: "Corredor minero de transporte por carretera de mina a puerto",
+      category: "Minería y logística",
+      summary: "Simulación híbrida para evaluar contratos de almacenamiento con días libres cuando el despacho diario de camiones es variable.",
+      image: "https://images.unsplash.com/photo-1517089152318-42ec560349c0?auto=format&fit=crop&w=900&q=75",
+      client: "Empresa minera polimetálica en los Andes peruanos", location: "Andes peruanos – puerto del Callao, Perú", year: "2026", role: "Consultor y modelador principal",
+      description: "Se construyó un modelo híbrido de eventos discretos y agentes del transporte de concentrado de zinc por camión, desde la mina hasta un almacén portuario. El modelo se validó con los registros de romana de la mina y con pruebas de equivalencia para pocas campañas. Se compararon tres formas de representar el despacho: el plan, el plan calibrado a la media y el despacho observado. También se desarrolló una regla de cribado que se calcula a partir de los registros diarios.",
       results: [
-        "Laboratorio digital que permite evaluar escenarios solo cambiando parámetros.",
-        "El cliente pidió continuar con un segundo proceso.",
+        "Con 40 días libres, el plan calibrado a la media no predice sobrestadía, pero el 18% de las campañas simuladas sí supera ese plazo.",
+        "Agregar camiones o extender el horario del almacén no acorta las campañas.",
+        "La regla de cribado reproduce la exposición simulada y detecta todos los casos que necesitan simulación.",
+        "El modelo está en etapa de prueba en la empresa; todavía no se usa en la operación.",
       ],
     },
+  ],
+
+  /* ---------- Proyectos académicos (aparecen en la sección Investigación) ---------- */
+  academicProjects: [
     {
       title: "Dotación y polivalencia de personal en un packing de granadas",
       category: "Agroindustria",

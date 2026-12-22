@@ -39,7 +39,6 @@
     heroEyebrow: D.hero.eyebrow, heroLead: D.hero.lead, aboutTitle: D.about.title,
   };
   document.querySelectorAll("[data-bind]").forEach(el => { const v = binds[el.dataset.bind]; if (v != null) el.textContent = v; });
-  document.title = `CORSARIA · ${D.profile.name} · ${D.profile.role}`;
   $("#year").textContent = new Date().getFullYear();
   if (D.profile.heroImage) $(".hero-bg").style.setProperty("--hero-image", `url("${D.profile.heroImage}")`);
 
@@ -71,43 +70,44 @@
   if (D.profile.cv) cv.href = D.profile.cv; else cv.remove();
 
   /* ---------- Servicios ---------- */
-  $("#services").innerHTML = D.services.map(s => `
+  $("#services").innerHTML = D.services.map((s, n) => `
     <article class="service reveal${s.image ? " has-img" : ""}">
       ${s.image ? `<div class="service-img" style='background-image:url("${esc(s.image)}")' role="img" aria-label="${esc(s.title)}"></div>` : ""}
       ${icon(s.icon, "service-icon")}
-      <h3>${esc(s.title)}</h3>
+      <h3><span class="service-step">${n + 1}</span>${esc(s.title)}</h3>
       <p>${esc(s.text)}</p>
-      ${s.items?.length ? `<ul>${s.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+      <h4>Qué recibe el cliente</h4>
+      <ul>${s.receives.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+      <p class="service-pay"><span>Cobro</span> ${esc(s.payment)}</p>
     </article>`).join("");
+  $("#use-cases").innerHTML = D.useCases.map(u => `
+    <article class="use reveal">${icon(u.icon, "use-icon")}<h4>${esc(u.title)}</h4><p>${esc(u.text)}</p></article>`).join("");
 
   /* ---------- Proyectos ---------- */
-  const cats = ["Todos", ...new Set(D.projects.map(p => p.category))];
-  const filters = $("#project-filters");
-  filters.innerHTML = cats.map((c, i) => `<button class="filter${i ? "" : " on"}" role="tab" aria-selected="${!i}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  function renderProjects(cat) {
-    $("#projects").innerHTML = D.projects.map((p, i) => ({ p, i }))
-      .filter(({ p }) => cat === "Todos" || p.category === cat)
-      .map(({ p, i }) => `
-        <button class="project reveal in" data-i="${i}" aria-label="Ver proyecto: ${esc(p.title)}">
-          <span class="project-img" style='background-image:${bgFor(p.image, i)}'></span>
-          <span class="project-info">
-            <span class="project-tag">${esc(p.category)}${p.location ? " · " + esc(p.location) : ""}</span>
-            <h3>${esc(p.title)}</h3>
-            <p>${esc(p.summary)}</p>
-            <span class="project-more">Ver proyecto →</span>
-          </span>
-        </button>`).join("");
-  }
-  renderProjects("Todos");
-  filters.addEventListener("click", e => {
-    const b = e.target.closest(".filter"); if (!b) return;
-    filters.querySelectorAll(".filter").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
-    renderProjects(b.dataset.cat);
-  });
+  $("#projects").innerHTML = D.projects.map((p, i) => `
+    <button class="project reveal" data-i="${i}" aria-label="Ver proyecto: ${esc(p.title)}">
+      <span class="project-img" style='background-image:${bgFor(p.image, i)}'></span>
+      <span class="project-info">
+        <span class="project-tag">${esc(p.category)}${p.location ? " · " + esc(p.location) : ""}</span>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.summary)}</p>
+        <span class="project-more">Ver proyecto →</span>
+      </span>
+    </button>`).join("");
+  $("#academic").innerHTML = D.academicProjects.map((p, i) => `
+    <button class="academic reveal" data-i="${i}" aria-label="Ver proyecto: ${esc(p.title)}">
+      <span class="academic-tag">${esc(p.category)}</span>
+      <strong>${esc(p.title)}</strong>
+      <span class="academic-place">${esc(p.client)}</span>
+    </button>`).join("");
   $("#projects").addEventListener("click", e => {
-    const b = e.target.closest(".project"); if (!b) return;
-    const i = +b.dataset.i, p = D.projects[i];
-    const facts = [["Cliente", p.client], ["Ubicación", p.location], ["Año", p.year], ["Rol", p.role]].filter(f => f[1]);
+    const b = e.target.closest(".project"); if (b) openProject(D.projects[+b.dataset.i], +b.dataset.i, "Cliente");
+  });
+  $("#academic").addEventListener("click", e => {
+    const b = e.target.closest(".academic"); if (b) openProject(D.academicProjects[+b.dataset.i], +b.dataset.i, "Institución");
+  });
+  function openProject(p, i, clientLabel) {
+    const facts = [[clientLabel, p.client], ["Ubicación", p.location], ["Año", p.year], ["Rol", p.role]].filter(f => f[1]);
     openModal(`
       <div class="modal-hero" style='background-image:${bgFor(p.image, i)}'></div>
       <div class="modal-content">
@@ -118,7 +118,7 @@
         ${p.results?.length ? `<h4>Resultados</h4><ul>${p.results.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
         ${p.link ? `<a class="btn btn-dark" href="${esc(p.link)}" target="_blank" rel="noopener">Ver más →</a>` : ""}
       </div>`);
-  });
+  }
 
   /* ---------- Cifras (con contador animado) ---------- */
   $("#numbers").innerHTML = D.numbers.map(n => `
@@ -200,7 +200,7 @@
     c.phone && `<li>${ci("phone")}<a href="tel:${esc(c.phone.replace(/\s/g, ""))}">${esc(c.phone)}</a></li>`,
     c.location && `<li>${ci("pin")}<span>${esc(c.location)}</span></li>`,
   ].filter(Boolean).join("");
-  $("#service-select").innerHTML = ["Consulta general", ...D.services.map(s => s.title)].map(s => `<option>${esc(s)}</option>`).join("");
+  $("#service-select").innerHTML = ["Consulta general", ...D.services.map(s => s.title), "Cursos y certificaciones"].map(s => `<option>${esc(s)}</option>`).join("");
   $("#contact-form").addEventListener("submit", e => {
     e.preventDefault();
     const f = new FormData(e.target);

@@ -100,7 +100,7 @@ a { color: inherit; }
 
 /* Servicios */
 .services { background: var(--bg-soft); }
-.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--line); border: 2px solid var(--line); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); border: 2px solid var(--line); }
 .service { background: #fff; padding: 34px 26px; position: relative; transition: .3s; overflow: hidden; }
 .service::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--accent); transition: width .35s; }
 .service:hover { background: var(--navy); color: #fff; }
@@ -114,12 +114,8 @@ a { color: inherit; }
 
 /* Proyectos */
 .projects { background: var(--navy); color: #fff; }
-.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
-.filter { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3); padding: 8px 18px; border-radius: 30px; font: inherit; font-size: 14px; cursor: pointer; transition: .2s; }
-.filter:hover { border-color: #fff; }
-.filter.on { background: var(--accent-2); border-color: var(--accent-2); color: var(--navy); font-weight: 600; }
-.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.project { position: relative; aspect-ratio: 4 / 5; overflow: hidden; cursor: pointer; border: 0; padding: 0; text-align: left; color: #fff; font: inherit; background: var(--navy-2); }
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.project { position: relative; aspect-ratio: 4 / 3; overflow: hidden; cursor: pointer; border: 0; padding: 0; text-align: left; color: #fff; font: inherit; background: var(--navy-2); }
 .project-img { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .6s; }
 .project::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,36,51,.1) 0%, rgba(11,36,51,.35) 35%, rgba(11,36,51,.82) 62%, rgba(11,36,51,.97) 100%); }
 .project:hover .project-img, .project:focus-visible .project-img { transform: scale(1.07); }
@@ -232,7 +228,7 @@ a { color: inherit; }
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 1024px) {
-  .services-grid, .projects-grid, .videos-grid { grid-template-columns: repeat(2, 1fr); }
+  .videos-grid { grid-template-columns: repeat(2, 1fr); }
   .playlists { grid-template-columns: repeat(2, 1fr); }
   .numbers-grid { grid-template-columns: repeat(2, 1fr); }
   .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
@@ -253,8 +249,7 @@ a { color: inherit; }
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
   .section { padding: 72px 0; }
-  .services-grid, .projects-grid, .videos-grid, .playlists, .numbers-grid { grid-template-columns: 1fr; }
-  .project { aspect-ratio: 4 / 3; }
+  .projects-grid, .videos-grid, .playlists, .numbers-grid { grid-template-columns: 1fr; }
   .project-more { max-height: 30px; opacity: 1; }
   .brand-text small { display: none; }
   .contact-form, .about-card { padding: 26px 20px; }
@@ -279,9 +274,6 @@ a { color: inherit; }
 .course p:last-child { margin: 0; font-size: 14px; color: rgba(255,255,255,.75); }
 .videos-grid + .sub-head, .playlists + .sub-head { margin-top: 56px; }
 .modal-content .btn { margin-top: 12px; }
-@media (max-width: 1240px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .services-grid { grid-template-columns: 1fr; } }
 
 /* Logo CORSARIA */
 .logo { display: inline-flex; flex-direction: column; line-height: 1; color: #fff; }
@@ -313,3 +305,35 @@ a { color: inherit; }
 .course { padding-top: 0; overflow: hidden; }
 .course-img { height: 150px; margin: 0 -26px 20px; background: var(--navy-3) center / cover; }
 .copyright a { color: inherit; }
+
+
+/* Escalera de servicios, ejemplos de uso y proyectos académicos */
+.service { display: flex; flex-direction: column; }
+.service-step { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 10px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; }
+.service h3 { font-size: 22px; }
+.service h4 { margin: 4px 0 8px; font-size: 14px; }
+.service ul { margin-bottom: 22px; font-size: 15px; }
+.service .service-pay { margin: auto 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+.service-pay span { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.service:hover .service-pay, .service:hover .service-pay span { color: #fff; }
+.use-head, .academic-head { margin-top: 56px; }
+.use-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.use { border-top: 3px solid var(--accent); padding-top: 18px; }
+.use-icon { width: 34px; height: 34px; color: var(--accent); }
+.use h4 { margin: 8px 0 6px; font-size: 17px; }
+.use p { margin: 0; font-size: 15px; color: var(--muted); }
+.academic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+.academic { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 18px 0; border: 0; border-top: 1px solid #d5dbe2; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.academic:hover strong { color: var(--accent); }
+.academic strong { display: block; font-size: 16px; line-height: 1.35; margin: 2px 0 4px; }
+.academic-tag { font-size: 13px; font-weight: 600; color: var(--accent); }
+.academic-place { font-size: 14px; color: var(--muted); }
+@media (max-width: 900px) { .services-grid { grid-template-columns: 1fr; } .use-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .use-grid, .academic-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1024px) {
+  .project { aspect-ratio: auto; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+  .project-info { position: relative; display: block; padding: 170px 20px 24px; }
+  .project-img { bottom: auto; height: 230px; }
+  .project::after { background: linear-gradient(180deg, rgba(11,36,51,.1) 0, rgba(11,36,51,.55) 120px, var(--navy-2) 225px); }
+  .project-more { max-height: 30px; opacity: 1; }
+}
